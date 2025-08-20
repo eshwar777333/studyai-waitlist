@@ -97,32 +97,56 @@ export function WaitlistForm() {
   }
 
   return (
-    <section id="waitlist" className="py-16 lg:py-24 bg-gray-50 dark:bg-slate-900">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="waitlist" className="py-20 lg:py-32 bg-gradient-to-br from-gray-50 via-white to-purple-50/30 dark:from-slate-900 dark:via-slate-800 dark:to-indigo-900/30 relative overflow-hidden">
+      {/* Background decoration */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_50%,rgba(139,92,246,0.05)_0%,transparent_50%),radial-gradient(circle_at_80%_50%,rgba(59,130,246,0.05)_0%,transparent_50%)]" />
+      
+      <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12"
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          className="text-center mb-16"
         >
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-4">
-            Join the Waitlist
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="mb-6"
+          >
+            <span className="inline-flex items-center px-4 py-2 bg-gradient-to-r from-brand-purple/10 to-brand-blue/10 dark:from-brand-purple/20 dark:to-brand-blue/20 rounded-full text-brand-purple dark:text-brand-blue font-semibold text-sm border border-brand-purple/20 dark:border-brand-blue/20 backdrop-blur-sm">
+              🎯 Early Access Available
+            </span>
+          </motion.div>
+          
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold text-gray-900 dark:text-white mb-6 tracking-tight">
+            <span className="bg-gradient-to-r from-brand-purple to-brand-blue bg-clip-text text-transparent">
+              Join the Waitlist
+            </span>
           </h2>
-          <p className="text-lg sm:text-xl text-gray-600 dark:text-gray-300">
+          <p className="text-lg sm:text-xl lg:text-2xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed font-medium">
             Be the first to know when SmartStudy AI launches. No spam, just updates.
           </p>
         </motion.div>
         
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, y: 30, scale: 0.95 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
+          transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
+          className="relative group"
         >
-          <Card className="bg-white dark:bg-gray-800 shadow-xl border border-gray-200 dark:border-gray-700">
-            <CardContent className="p-8">
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+          {/* Hover glow effect */}
+          <div className="absolute -inset-1 bg-gradient-to-r from-brand-purple to-brand-blue rounded-3xl opacity-0 group-hover:opacity-20 blur-xl transition duration-500" />
+          
+          <Card className="relative bg-white/90 dark:bg-gray-800/90 backdrop-blur-xl shadow-2xl border border-gray-200/50 dark:border-gray-700/50 rounded-3xl overflow-hidden group-hover:shadow-3xl transition-all duration-500">
+            {/* Top accent bar */}
+            <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-purple via-brand-accent to-brand-blue"></div>
+            
+            <CardContent className="p-8 lg:p-12">
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
                     <Label htmlFor="firstName">First Name</Label>
@@ -194,17 +218,18 @@ export function WaitlistForm() {
                 <Button
                   type="submit"
                   disabled={joinWaitlistMutation.isPending}
-                  className="w-full bg-gradient-to-r from-brand-purple to-brand-accent hover:from-brand-accent hover:to-purple-700 text-white py-4 rounded-xl font-semibold text-lg shadow-lg hover:shadow-xl transition-all duration-300"
+                  size="lg"
+                  className="w-full bg-gradient-to-r from-brand-purple to-brand-accent hover:from-brand-accent hover:to-purple-700 text-white py-4 px-8 rounded-2xl font-semibold text-lg shadow-lg hover:shadow-2xl transform hover:-translate-y-1 hover:scale-105 transition-all duration-300 group"
                 >
                   {joinWaitlistMutation.isPending ? (
                     <>
-                      <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                      Joining...
+                      <Loader2 className="mr-3 h-5 w-5 animate-spin" />
+                      Joining Waitlist...
                     </>
                   ) : (
                     <>
                       <span>Join the Waitlist</span>
-                      <ArrowRight className="ml-2 h-5 w-5" />
+                      <ArrowRight className="ml-3 h-5 w-5 group-hover:translate-x-1 transition-transform duration-200" />
                     </>
                   )}
                 </Button>
@@ -224,7 +249,7 @@ export function WaitlistForm() {
               <Users className="text-brand-purple mr-2 h-5 w-5" />
               <span className="text-gray-600 dark:text-gray-300 mr-1">Join</span>
               <span className="font-bold text-brand-purple">
-                {countData?.count ? countData.count.toLocaleString() : "2,847"}
+                {(countData as { count?: number })?.count ? (countData as { count: number }).count.toLocaleString() : "2,847"}
               </span>
               <span className="text-gray-600 dark:text-gray-300 ml-1">students already on the waitlist</span>
             </div>

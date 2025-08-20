@@ -14,96 +14,154 @@ export function HeroSection() {
   };
 
   return (
-    <section className="relative pt-24 pb-16 lg:pt-32 lg:pb-24 overflow-hidden">
-      {/* Background Pattern */}
+    <section className="relative pt-20 pb-12 sm:pt-24 sm:pb-16 lg:pt-32 lg:pb-24 xl:pt-40 xl:pb-32 overflow-hidden min-h-screen flex items-center">
+      {/* Enhanced Background Pattern */}
       <div className="absolute inset-0 bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-slate-900 dark:via-slate-800 dark:to-indigo-900" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_25%_25%,rgba(139,92,246,0.1)_0%,transparent_50%),radial-gradient(circle_at_75%_75%,rgba(59,130,246,0.1)_0%,transparent_50%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(139,92,246,0.15)_0%,transparent_50%),radial-gradient(ellipse_at_80%_20%,rgba(59,130,246,0.15)_0%,transparent_50%),radial-gradient(ellipse_at_20%_80%,rgba(168,85,247,0.10)_0%,transparent_50%)]" />
       
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
         >
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold mb-6">
-            <span className="block text-gray-900 dark:text-white mb-2">Learn Smarter.</span>
-            <span className="block text-gray-900 dark:text-white mb-2">Faster.</span>
-            <span className="block bg-gradient-to-r from-brand-purple to-brand-blue bg-clip-text text-transparent">
-              With AI.
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="mb-6"
+          >
+            <span className="inline-flex items-center px-4 py-2 bg-gradient-to-r from-brand-purple/10 to-brand-blue/10 dark:from-brand-purple/20 dark:to-brand-blue/20 rounded-full text-brand-purple dark:text-brand-blue font-semibold text-sm border border-brand-purple/20 dark:border-brand-blue/20 backdrop-blur-sm">
+              🚀 Coming Soon - Join the Revolution
             </span>
+          </motion.div>
+          
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold mb-8 tracking-tight">
+            <motion.span 
+              className="block text-gray-900 dark:text-white mb-2"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+            >
+              Learn Smarter.
+            </motion.span>
+            <motion.span 
+              className="block text-gray-900 dark:text-white mb-2"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+            >
+              Faster.
+            </motion.span>
+            <motion.span 
+              className="block bg-gradient-to-r from-brand-purple via-brand-accent to-brand-blue bg-clip-text text-transparent"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.5 }}
+            >
+              With AI.
+            </motion.span>
           </h1>
           
-          <p className="text-lg sm:text-xl lg:text-2xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto leading-relaxed">
+          <motion.p 
+            className="text-lg sm:text-xl lg:text-2xl text-gray-600 dark:text-gray-300 mb-10 max-w-4xl mx-auto leading-relaxed font-medium"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.6 }}
+          >
             Revolutionary AI-powered learning platform that creates personalized flashcards, quizzes, and study materials from any content in seconds.
-          </p>
+          </motion.p>
           
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
+          <motion.div 
+            className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.7 }}
+          >
             <Button
               onClick={scrollToWaitlist}
-              className="bg-gradient-to-r from-brand-purple to-brand-accent hover:from-brand-accent hover:to-purple-700 text-white px-8 py-4 rounded-xl font-semibold text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300"
+              size="lg"
+              className="bg-gradient-to-r from-brand-purple to-brand-accent hover:from-brand-accent hover:to-purple-700 text-white px-8 py-4 rounded-2xl font-semibold text-lg shadow-lg hover:shadow-2xl transform hover:-translate-y-2 hover:scale-105 transition-all duration-300 group min-w-[200px]"
             >
-              <Rocket className="mr-2 h-5 w-5" />
+              <Rocket className="mr-2 h-5 w-5 group-hover:animate-bounce" />
               Join the Waitlist
             </Button>
             <Button
               variant="outline"
               onClick={scrollToFeatures}
-              className="bg-white dark:bg-gray-800 text-gray-900 dark:text-white border border-gray-300 dark:border-gray-600 px-8 py-4 rounded-xl font-semibold text-lg hover:bg-gray-50 dark:hover:bg-gray-700"
+              size="lg"
+              className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm text-gray-900 dark:text-white border-2 border-gray-300 dark:border-gray-600 px-8 py-4 rounded-2xl font-semibold text-lg hover:bg-gray-50 dark:hover:bg-gray-700 hover:border-brand-purple/50 dark:hover:border-brand-blue/50 transition-all duration-300 min-w-[200px]"
             >
               Learn More
             </Button>
-          </div>
+          </motion.div>
         </motion.div>
         
-        {/* Hero Mockup */}
+        {/* Enhanced Hero Visual */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="relative max-w-4xl mx-auto"
+          initial={{ opacity: 0, y: 50, scale: 0.9 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 1, delay: 0.8, ease: "easeOut" }}
+          className="relative max-w-5xl mx-auto"
         >
           {/* Floating AI brain icon */}
           <motion.div 
-            animate={{ y: [-10, 10, -10] }}
-            transition={{ duration: 2, repeat: Infinity }}
-            className="absolute -top-4 left-1/2 transform -translate-x-1/2 w-16 h-16 bg-gradient-to-r from-brand-purple to-brand-blue rounded-full flex items-center justify-center shadow-lg"
+            animate={{ 
+              y: [-15, 15, -15],
+              rotate: [0, 5, -5, 0]
+            }}
+            transition={{ 
+              duration: 3, 
+              repeat: Infinity,
+              ease: "easeInOut"
+            }}
+            className="absolute -top-6 left-1/2 transform -translate-x-1/2 w-20 h-20 bg-gradient-to-r from-brand-purple via-brand-accent to-brand-blue rounded-full flex items-center justify-center shadow-2xl ring-4 ring-white/20 dark:ring-gray-800/30 z-10"
           >
-            <Brain className="text-white h-8 w-8" />
+            <Brain className="text-white h-10 w-10" />
           </motion.div>
           
-          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-8 border border-gray-200 dark:border-gray-700">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl rounded-3xl shadow-2xl p-6 sm:p-8 lg:p-12 border border-gray-200/50 dark:border-gray-700/50 relative overflow-hidden">
+            {/* Background decoration */}
+            <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-brand-purple via-brand-accent to-brand-blue opacity-60"></div>
+            
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
               <motion.div 
-                whileHover={{ y: -4 }}
-                className="bg-gradient-to-br from-purple-100 to-purple-200 dark:from-purple-900 dark:to-purple-800 p-4 rounded-xl"
+                whileHover={{ y: -8, scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                className="bg-gradient-to-br from-purple-100 via-purple-50 to-purple-200 dark:from-purple-900/50 dark:via-purple-800/30 dark:to-purple-700/50 p-6 rounded-2xl group cursor-pointer border border-purple-200/50 dark:border-purple-700/30"
               >
-                <div className="w-8 h-8 bg-purple-500 rounded-lg mb-3 flex items-center justify-center">
-                  <CreditCard className="text-white h-4 w-4" />
+                <div className="w-12 h-12 bg-gradient-to-r from-purple-500 to-purple-600 rounded-xl mb-4 flex items-center justify-center shadow-lg group-hover:shadow-xl transition-shadow duration-300">
+                  <CreditCard className="text-white h-6 w-6" />
                 </div>
-                <h3 className="font-semibold text-gray-900 dark:text-white mb-2">AI Flashcards</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-300">Automatically generated</p>
+                <h3 className="font-bold text-gray-900 dark:text-white mb-2 text-lg">AI Flashcards</h3>
+                <p className="text-gray-600 dark:text-gray-300 font-medium">Auto-generated from any content</p>
               </motion.div>
               
               <motion.div 
-                whileHover={{ y: -4 }}
-                className="bg-gradient-to-br from-blue-100 to-blue-200 dark:from-blue-900 dark:to-blue-800 p-4 rounded-xl"
+                whileHover={{ y: -8, scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                className="bg-gradient-to-br from-blue-100 via-blue-50 to-blue-200 dark:from-blue-900/50 dark:via-blue-800/30 dark:to-blue-700/50 p-6 rounded-2xl group cursor-pointer border border-blue-200/50 dark:border-blue-700/30"
               >
-                <div className="w-8 h-8 bg-blue-500 rounded-lg mb-3 flex items-center justify-center">
-                  <HelpCircle className="text-white h-4 w-4" />
+                <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-blue-600 rounded-xl mb-4 flex items-center justify-center shadow-lg group-hover:shadow-xl transition-shadow duration-300">
+                  <HelpCircle className="text-white h-6 w-6" />
                 </div>
-                <h3 className="font-semibold text-gray-900 dark:text-white mb-2">Smart Quizzes</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-300">Adaptive difficulty</p>
+                <h3 className="font-bold text-gray-900 dark:text-white mb-2 text-lg">Smart Quizzes</h3>
+                <p className="text-gray-600 dark:text-gray-300 font-medium">Adaptive difficulty system</p>
               </motion.div>
               
               <motion.div 
-                whileHover={{ y: -4 }}
-                className="bg-gradient-to-br from-green-100 to-green-200 dark:from-green-900 dark:to-green-800 p-4 rounded-xl"
+                whileHover={{ y: -8, scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                className="bg-gradient-to-br from-emerald-100 via-emerald-50 to-emerald-200 dark:from-emerald-900/50 dark:via-emerald-800/30 dark:to-emerald-700/50 p-6 rounded-2xl group cursor-pointer border border-emerald-200/50 dark:border-emerald-700/30 sm:col-span-2 lg:col-span-1"
               >
-                <div className="w-8 h-8 bg-green-500 rounded-lg mb-3 flex items-center justify-center">
-                  <Table className="text-white h-4 w-4" />
+                <div className="w-12 h-12 bg-gradient-to-r from-emerald-500 to-emerald-600 rounded-xl mb-4 flex items-center justify-center shadow-lg group-hover:shadow-xl transition-shadow duration-300">
+                  <Table className="text-white h-6 w-6" />
                 </div>
-                <h3 className="font-semibold text-gray-900 dark:text-white mb-2">Mind Maps</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-300">Visual connections</p>
+                <h3 className="font-bold text-gray-900 dark:text-white mb-2 text-lg">Mind Maps</h3>
+                <p className="text-gray-600 dark:text-gray-300 font-medium">Visual learning connections</p>
               </motion.div>
             </div>
           </div>
