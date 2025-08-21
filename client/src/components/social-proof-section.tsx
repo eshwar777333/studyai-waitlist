@@ -30,7 +30,7 @@ const placeholderLogos = [
 
 export function SocialProofSection() {
   return (
-    <section className="py-20 lg:py-32 bg-white dark:bg-slate-800">
+    <section className="py-20 lg:py-32 bg-gradient-to-br from-white/50 via-gray-50/50 to-white/50 dark:from-slate-900/50 dark:via-slate-800/50 dark:to-slate-900/50 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -39,8 +39,8 @@ export function SocialProofSection() {
           transition={{ duration: 0.6 }}
           className="text-center mb-12"
         >
-          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-4">
-            Trusted by Students & Educators
+          <h2 className="text-2xl sm:text-3xl font-bold mb-4">
+            <span className="gradient-text">Trusted by Students & Educators</span>
           </h2>
           <p className="text-lg text-gray-600 dark:text-gray-300">
             Join thousands who are already transforming their learning experience
@@ -73,7 +73,7 @@ export function SocialProofSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.3 + index * 0.1 }}
-              className="bg-gray-50 dark:bg-gray-900 p-6 rounded-xl"
+              className="glass-card p-6 rounded-xl hover-lift hover-glow"
             >
               <div className="flex items-center mb-4">
                 <div className={`w-12 h-12 bg-gradient-to-r ${testimonial.gradient} rounded-full flex items-center justify-center text-white font-bold`}>

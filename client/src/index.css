@@ -19,11 +19,11 @@
   --muted-foreground: hsl(210 25% 7.8431%);
   --accent: hsl(211.5789 51.3514% 92.7451%);
   --accent-foreground: hsl(203.8863 88.2845% 53.1373%);
-  --destructive: hsl(356.3033 90.5579% 54.3137%);
+  --destructive: hsl(0 84.2% 60.2%);
   --destructive-foreground: hsl(0 0% 100%);
-  --border: hsl(201.4286 30.4348% 90.9804%);
-  --input: hsl(200 23.0769% 97.4510%);
-  --ring: hsl(202.8169 89.1213% 53.1373%);
+  --border: hsl(220 13% 91%);
+  --input: hsl(220 13% 96%);
+  --ring: var(--brand-purple);
   --chart-1: hsl(203.8863 88.2845% 53.1373%);
   --chart-2: hsl(159.7826 100% 36.0784%);
   --chart-3: hsl(42.0290 92.8251% 56.2745%);
@@ -52,27 +52,53 @@
   --tracking-normal: 0em;
   --spacing: 0.25rem;
   
-  /* Brand Colors */
+  /* Enhanced Brand Colors */
   --brand-purple: hsl(262.1 83.3% 57.8%);
   --brand-blue: hsl(221.2 83.2% 53.3%);
   --brand-accent: hsl(262.1 90% 50%);
+  --brand-purple-light: hsl(262.1 83.3% 67.8%);
+  --brand-blue-light: hsl(221.2 83.2% 63.3%);
+  --brand-purple-dark: hsl(262.1 83.3% 47.8%);
+  --brand-blue-dark: hsl(221.2 83.2% 43.3%);
+  
+  /* Glass morphism */
+  --glass-bg: rgba(255, 255, 255, 0.15);
+  --glass-border: rgba(255, 255, 255, 0.25);
+  --glass-backdrop: blur(16px);
+  
+  /* Enhanced gradients */
+  --gradient-primary: linear-gradient(135deg, var(--brand-purple) 0%, var(--brand-accent) 50%, var(--brand-blue) 100%);
+  --gradient-secondary: linear-gradient(135deg, var(--brand-blue) 0%, var(--brand-purple) 100%);
+  --gradient-surface: linear-gradient(135deg, rgba(139, 92, 246, 0.05) 0%, rgba(99, 102, 241, 0.05) 100%);
 }
 
 .dark {
-  --background: hsl(0 0% 0%);
-  --foreground: hsl(200 6.6667% 91.1765%);
-  --card: hsl(228 9.8039% 10%);
-  --card-foreground: hsl(0 0% 85.0980%);
-  --popover: hsl(0 0% 0%);
-  --popover-foreground: hsl(200 6.6667% 91.1765%);
-  --primary: hsl(203.7736 87.6033% 52.5490%);
+  --background: hsl(224 71.4% 4.1%);
+  --foreground: hsl(210 20% 98%);
+  --card: hsl(224 71.4% 4.1%);
+  --card-foreground: hsl(210 20% 98%);
+  --popover: hsl(224 71.4% 4.1%);
+  --popover-foreground: hsl(210 20% 98%);
+  --primary: var(--brand-purple);
   --primary-foreground: hsl(0 0% 100%);
-  --secondary: hsl(195.0000 15.3846% 94.9020%);
-  --secondary-foreground: hsl(210 25% 7.8431%);
-  --muted: hsl(0 0% 9.4118%);
-  --muted-foreground: hsl(210 3.3898% 46.2745%);
-  --accent: hsl(205.7143 70% 7.8431%);
-  --accent-foreground: hsl(203.7736 87.6033% 52.5490%);
+  --secondary: hsl(215 27.9% 16.9%);
+  --secondary-foreground: hsl(210 20% 98%);
+  --muted: hsl(215 27.9% 16.9%);
+  --muted-foreground: hsl(217.9 10.6% 64.9%);
+  --accent: hsl(215 27.9% 16.9%);
+  --accent-foreground: hsl(210 20% 98%);
+  
+  /* Dark mode brand colors */
+  --brand-purple: hsl(262.1 83.3% 67.8%);
+  --brand-blue: hsl(221.2 83.2% 63.3%);
+  --brand-accent: hsl(262.1 90% 60%);
+  
+  /* Dark glass morphism */
+  --glass-bg: rgba(15, 23, 42, 0.15);
+  --glass-border: rgba(148, 163, 184, 0.1);
+  
+  /* Dark gradients */
+  --gradient-surface: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(99, 102, 241, 0.1) 100%);
   --destructive: hsl(356.3033 90.5579% 54.3137%);
   --destructive-foreground: hsl(0 0% 100%);
   --border: hsl(210 5.2632% 14.9020%);
@@ -171,26 +197,71 @@
     scroll-padding-top: 5rem;
   }
 
-  /* Glass morphism effect */
+  /* Enhanced Glass morphism effects */
   .glass {
-    @apply bg-white/10 backdrop-blur-xl border border-white/20;
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-backdrop);
+    border: 1px solid var(--glass-border);
   }
   
-  .glass-dark {
-    @apply dark:bg-gray-800/10 dark:backdrop-blur-xl dark:border-gray-700/20;
+  .glass-card {
+    @apply bg-white/80 dark:bg-slate-800/80 backdrop-blur-xl border border-white/20 dark:border-slate-700/20 shadow-2xl;
+  }
+  
+  .glass-button {
+    @apply bg-white/10 dark:bg-slate-800/10 backdrop-blur-md border border-white/20 dark:border-slate-700/20 text-gray-900 dark:text-white hover:bg-white/20 dark:hover:bg-slate-700/20;
   }
 
-  /* Interactive button effects */
-  .btn-interactive {
-    @apply transition-all duration-300 ease-out transform hover:scale-105 hover:-translate-y-1 active:scale-95;
+  /* Enhanced gradients */
+  .gradient-brand {
+    background: var(--gradient-primary);
   }
   
-  .btn-glow {
-    @apply shadow-lg hover:shadow-2xl;
-    filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.3));
+  .gradient-brand-secondary {
+    background: var(--gradient-secondary);
   }
   
-  .btn-glow:hover {
-    filter: drop-shadow(0 0 25px rgba(139, 92, 246, 0.4));
+  .gradient-surface {
+    background: var(--gradient-surface);
+  }
+  
+  .gradient-text {
+    @apply bg-gradient-to-r from-brand-purple via-brand-accent to-brand-blue bg-clip-text text-transparent;
+  }
+
+  /* Interactive effects */
+  .hover-lift {
+    @apply transition-all duration-300 ease-out hover:-translate-y-2 hover:scale-[1.02];
+  }
+  
+  .hover-glow {
+    @apply transition-all duration-300;
+    filter: drop-shadow(0 4px 12px rgba(139, 92, 246, 0.2));
+  }
+  
+  .hover-glow:hover {
+    filter: drop-shadow(0 8px 24px rgba(139, 92, 246, 0.4));
+  }
+  
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite alternate;
+  }
+  
+  @keyframes pulse-glow {
+    from {
+      filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.3));
+    }
+    to {
+      filter: drop-shadow(0 0 30px rgba(139, 92, 246, 0.6));
+    }
+  }
+  
+  /* Enhanced button styles */
+  .btn-primary {
+    @apply bg-gradient-to-r from-brand-purple to-brand-accent hover:from-brand-accent hover:to-purple-700 text-white font-semibold shadow-lg hover:shadow-2xl transition-all duration-300 hover-lift;
+  }
+  
+  .btn-secondary {
+    @apply glass-button font-semibold transition-all duration-300 hover-lift;
   }
 }

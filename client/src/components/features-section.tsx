@@ -30,7 +30,7 @@ const features = [
 
 export function FeaturesSection() {
   return (
-    <section id="features" className="py-24 lg:py-36 bg-gradient-to-br from-gray-50 via-white to-gray-100 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 relative overflow-hidden">
+    <section id="features" className="py-24 lg:py-36 bg-gradient-to-br from-gray-50/50 via-white to-gray-100/50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 relative overflow-hidden">
       {/* Background decoration */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_40%,rgba(139,92,246,0.05)_0%,transparent_50%),radial-gradient(circle_at_70%_60%,rgba(59,130,246,0.05)_0%,transparent_50%)]" />
       
@@ -49,13 +49,13 @@ export function FeaturesSection() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="mb-6"
           >
-            <span className="inline-flex items-center px-4 py-2 bg-gradient-to-r from-brand-purple/10 to-brand-blue/10 dark:from-brand-purple/20 dark:to-brand-blue/20 rounded-full text-brand-purple dark:text-brand-blue font-semibold text-sm border border-brand-purple/20 dark:border-brand-blue/20 backdrop-blur-sm">
+            <span className="inline-flex items-center px-6 py-3 glass-button rounded-full font-semibold text-sm hover-glow">
               ✨ AI-Powered Features
             </span>
           </motion.div>
           
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold text-gray-900 dark:text-white mb-6 tracking-tight">
-            <span className="bg-gradient-to-r from-gray-900 via-gray-700 to-gray-900 dark:from-white dark:via-gray-200 dark:to-white bg-clip-text text-transparent">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold mb-6 tracking-tight">
+            <span className="gradient-text">
               Powerful AI Features
             </span>
           </h2>

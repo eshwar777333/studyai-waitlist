@@ -11,14 +11,14 @@ export function Navbar() {
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-b border-gray-200/50 dark:border-gray-700/50 shadow-sm">
+    <nav className="fixed top-0 left-0 right-0 z-50 glass-card border-b border-white/20 dark:border-slate-700/20 shadow-lg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           <div className="flex items-center space-x-3">
             <div className="w-10 h-10 bg-gradient-to-r from-brand-purple via-brand-accent to-brand-blue rounded-xl flex items-center justify-center shadow-lg">
               <Brain className="text-white w-5 h-5" />
             </div>
-            <span className="text-xl lg:text-2xl font-bold bg-gradient-to-r from-brand-purple to-brand-blue bg-clip-text text-transparent">
+            <span className="text-xl lg:text-2xl font-bold gradient-text">
               SmartStudy AI
             </span>
           </div>
@@ -36,14 +36,14 @@ export function Navbar() {
             </Button>
             <Button 
               onClick={scrollToWaitlist}
-              className="bg-gradient-to-r from-brand-purple to-brand-accent hover:from-brand-accent hover:to-purple-700 text-white px-6 py-2.5 rounded-xl font-semibold shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200 hidden sm:flex"
+              className="btn-primary px-6 py-2.5 rounded-xl hidden sm:flex hover-glow"
             >
               Join Waitlist
             </Button>
             <Button 
               onClick={scrollToWaitlist}
               size="sm"
-              className="bg-gradient-to-r from-brand-purple to-brand-accent hover:from-brand-accent hover:to-purple-700 text-white rounded-lg font-semibold sm:hidden"
+              className="btn-primary rounded-lg sm:hidden"
             >
               Join
             </Button>

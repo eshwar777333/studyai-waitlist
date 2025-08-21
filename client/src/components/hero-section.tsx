@@ -16,8 +16,25 @@ export function HeroSection() {
   return (
     <section className="relative pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-36 lg:pb-28 xl:pt-44 xl:pb-36 overflow-hidden min-h-screen flex items-center">
       {/* Enhanced Background Pattern */}
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-slate-900 dark:via-slate-800 dark:to-indigo-900" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(139,92,246,0.15)_0%,transparent_50%),radial-gradient(ellipse_at_80%_20%,rgba(59,130,246,0.15)_0%,transparent_50%),radial-gradient(ellipse_at_20%_80%,rgba(168,85,247,0.10)_0%,transparent_50%)]" />
+      <div className="absolute inset-0 bg-gradient-to-br from-blue-50/50 via-white to-purple-50/50 dark:from-slate-950 dark:via-slate-900 dark:to-indigo-950" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(139,92,246,0.15)_0%,transparent_50%),radial-gradient(ellipse_at_80%_20%,rgba(59,130,246,0.15)_0%,transparent_50%),radial-gradient(ellipse_at_20%_80%,rgba(168,85,247,0.10)_0%,transparent_50%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(139,92,246,0.25)_0%,transparent_50%),radial-gradient(ellipse_at_80%_20%,rgba(59,130,246,0.25)_0%,transparent_50%),radial-gradient(ellipse_at_20%_80%,rgba(168,85,247,0.20)_0%,transparent_50%)]" />
+      
+      {/* Floating orbs for enhanced visual appeal */}
+      <motion.div 
+        className="absolute top-20 left-10 w-32 h-32 bg-gradient-to-r from-brand-purple/20 to-brand-blue/20 rounded-full blur-3xl"
+        animate={{ y: [0, -30, 0], x: [0, 20, 0], scale: [1, 1.1, 1] }}
+        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.div 
+        className="absolute top-40 right-16 w-24 h-24 bg-gradient-to-r from-brand-accent/20 to-brand-purple/20 rounded-full blur-3xl"
+        animate={{ y: [0, 25, 0], x: [0, -15, 0], scale: [1, 0.9, 1] }}
+        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.div 
+        className="absolute bottom-32 left-1/4 w-20 h-20 bg-gradient-to-r from-brand-blue/20 to-brand-accent/20 rounded-full blur-3xl"
+        animate={{ y: [0, -20, 0], x: [0, 10, 0], scale: [1, 1.2, 1] }}
+        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+      />
       
       <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <motion.div
@@ -31,7 +48,7 @@ export function HeroSection() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="mb-6"
           >
-            <span className="inline-flex items-center px-4 py-2 bg-gradient-to-r from-brand-purple/10 to-brand-blue/10 dark:from-brand-purple/20 dark:to-brand-blue/20 rounded-full text-brand-purple dark:text-brand-blue font-semibold text-sm border border-brand-purple/20 dark:border-brand-blue/20 backdrop-blur-sm">
+            <span className="inline-flex items-center px-6 py-3 glass-button rounded-full font-semibold text-sm hover-glow">
               🚀 Coming Soon - Join the Revolution
             </span>
           </motion.div>
@@ -54,7 +71,7 @@ export function HeroSection() {
               Faster.
             </motion.span>
             <motion.span 
-              className="block bg-gradient-to-r from-brand-purple via-brand-accent to-brand-blue bg-clip-text text-transparent"
+              className="block gradient-text"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.5 }}
@@ -81,7 +98,7 @@ export function HeroSection() {
             <Button
               onClick={scrollToWaitlist}
               size="lg"
-              className="bg-gradient-to-r from-brand-purple to-brand-accent hover:from-brand-accent hover:to-purple-700 text-white px-8 py-4 rounded-2xl font-semibold text-lg shadow-lg hover:shadow-2xl transform hover:-translate-y-2 hover:scale-105 transition-all duration-300 group min-w-[200px]"
+              className="btn-primary px-8 py-4 rounded-2xl text-lg min-w-[200px] pulse-glow group"
             >
               <Rocket className="mr-2 h-5 w-5 group-hover:animate-bounce" />
               Join the Waitlist
@@ -90,7 +107,7 @@ export function HeroSection() {
               variant="outline"
               onClick={scrollToFeatures}
               size="lg"
-              className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm text-gray-900 dark:text-white border-2 border-gray-300 dark:border-gray-600 px-8 py-4 rounded-2xl font-semibold text-lg hover:bg-gray-50 dark:hover:bg-gray-700 hover:border-brand-purple/50 dark:hover:border-brand-blue/50 transition-all duration-300 min-w-[200px]"
+              className="btn-secondary px-8 py-4 rounded-2xl text-lg min-w-[200px]"
             >
               Learn More
             </Button>

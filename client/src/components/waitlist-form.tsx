@@ -116,13 +116,13 @@ export function WaitlistForm() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="mb-6"
           >
-            <span className="inline-flex items-center px-4 py-2 bg-gradient-to-r from-brand-purple/10 to-brand-blue/10 dark:from-brand-purple/20 dark:to-brand-blue/20 rounded-full text-brand-purple dark:text-brand-blue font-semibold text-sm border border-brand-purple/20 dark:border-brand-blue/20 backdrop-blur-sm">
+            <span className="inline-flex items-center px-6 py-3 glass-button rounded-full font-semibold text-sm hover-glow">
               🎯 Early Access Available
             </span>
           </motion.div>
           
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold text-gray-900 dark:text-white mb-6 tracking-tight">
-            <span className="bg-gradient-to-r from-brand-purple to-brand-blue bg-clip-text text-transparent">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold mb-6 tracking-tight">
+            <span className="gradient-text">
               Join the Waitlist
             </span>
           </h2>
@@ -141,7 +141,7 @@ export function WaitlistForm() {
           {/* Hover glow effect */}
           <div className="absolute -inset-1 bg-gradient-to-r from-brand-purple to-brand-blue rounded-3xl opacity-0 group-hover:opacity-20 blur-xl transition duration-500" />
           
-          <Card className="relative bg-white/90 dark:bg-gray-800/90 backdrop-blur-xl shadow-2xl border border-gray-200/50 dark:border-gray-700/50 rounded-3xl overflow-hidden group-hover:shadow-3xl transition-all duration-500">
+          <Card className="relative glass-card rounded-3xl overflow-hidden group-hover:shadow-3xl transition-all duration-500">
             {/* Top accent bar */}
             <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-purple via-brand-accent to-brand-blue"></div>
             
@@ -219,7 +219,7 @@ export function WaitlistForm() {
                   type="submit"
                   disabled={joinWaitlistMutation.isPending}
                   size="lg"
-                  className="w-full bg-gradient-to-r from-brand-purple to-brand-accent hover:from-brand-accent hover:to-purple-700 text-white py-4 px-8 rounded-2xl font-semibold text-lg shadow-lg hover:shadow-2xl transform hover:-translate-y-1 hover:scale-[1.02] transition-all duration-300 group mt-2"
+                  className="w-full btn-primary py-4 px-8 rounded-2xl text-lg group mt-2"
                 >
                   {joinWaitlistMutation.isPending ? (
                     <>
@@ -245,7 +245,7 @@ export function WaitlistForm() {
             transition={{ duration: 0.6, delay: 0.4 }}
             className="mt-12 text-center"
           >
-            <div className="inline-flex items-center px-6 py-3 bg-white dark:bg-gray-800 rounded-full shadow-md border border-gray-200 dark:border-gray-700">
+            <div className="inline-flex items-center px-6 py-3 glass-card rounded-full hover-glow">
               <Users className="text-brand-purple mr-2 h-5 w-5" />
               <span className="text-gray-600 dark:text-gray-300 mr-1">Join</span>
               <span className="font-bold text-brand-purple">

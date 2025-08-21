@@ -40,16 +40,16 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-gray-900 dark:bg-black text-white py-12 lg:py-16">
+    <footer className="bg-slate-900/95 dark:bg-slate-950/95 text-white py-12 lg:py-16 backdrop-blur-xl border-t border-slate-700/50 dark:border-slate-800/50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Brand */}
           <div className="md:col-span-1">
             <div className="flex items-center space-x-2 mb-4">
-              <div className="w-8 h-8 bg-gradient-to-r from-brand-purple to-brand-blue rounded-lg flex items-center justify-center">
+              <div className="w-8 h-8 gradient-brand rounded-lg flex items-center justify-center shadow-lg">
                 <Brain className="text-white w-4 h-4" />
               </div>
-              <span className="text-xl font-bold">SmartStudy AI</span>
+              <span className="text-xl font-bold gradient-text">SmartStudy AI</span>
             </div>
             <p className="text-gray-400 mb-6">
               Revolutionizing learning with AI-powered study tools for students and educators worldwide.
@@ -60,7 +60,7 @@ export function Footer() {
                   key={social.label}
                   href={social.href}
                   aria-label={social.label}
-                  className="w-10 h-10 bg-gray-800 hover:bg-gray-700 rounded-full flex items-center justify-center transition-colors"
+                  className="w-10 h-10 glass-button rounded-full flex items-center justify-center hover-glow transition-all duration-300"
                 >
                   <social.icon className="w-5 h-5" />
                 </a>
