@@ -74,7 +74,7 @@ export function CountdownSection() {
         transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
       />
       
-      <div className="relative container-wide text-center">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -91,10 +91,10 @@ export function CountdownSection() {
             Launching Soon
           </motion.span>
           
-          <h2 className="mobile-subheading font-bold text-white mb-4 sm:mb-6 tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold text-white mb-6 tracking-tight">
             Get Early Access
           </h2>
-          <p className="mobile-body text-white/90 max-w-3xl mx-auto mb-12 sm:mb-16 font-medium">
+          <p className="text-lg sm:text-xl lg:text-2xl text-white/90 max-w-3xl mx-auto mb-16 leading-relaxed font-medium">
             Join thousands of students and educators who are already on the waitlist. Be among the first to experience the future of learning.
           </p>
         </motion.div>
@@ -107,7 +107,7 @@ export function CountdownSection() {
           transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
           className="mb-16"
         >
-          <h3 className="text-lg sm:text-xl lg:text-2xl font-semibold text-white mb-6 sm:mb-8">Launch countdown</h3>
+          <h3 className="text-xl lg:text-2xl font-semibold text-white mb-8">Launch countdown</h3>
           <div className="flex flex-wrap justify-center gap-4 sm:gap-6 max-w-lg mx-auto">
             {Object.entries(timeLeft).map(([unit, value], index) => (
               <motion.div 

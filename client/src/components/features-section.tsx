@@ -34,7 +34,7 @@ export function FeaturesSection() {
       {/* Background decoration */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_40%,rgba(139,92,246,0.05)_0%,transparent_50%),radial-gradient(circle_at_70%_60%,rgba(59,130,246,0.05)_0%,transparent_50%)]" />
       
-      <div className="relative container-wide">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div 
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -54,17 +54,17 @@ export function FeaturesSection() {
             </span>
           </motion.div>
           
-          <h2 className="mobile-subheading font-bold text-gray-900 dark:text-white mb-4 sm:mb-6 tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold text-gray-900 dark:text-white mb-6 tracking-tight">
             <span className="bg-gradient-to-r from-gray-900 via-gray-700 to-gray-900 dark:from-white dark:via-gray-200 dark:to-white bg-clip-text text-transparent">
               Powerful AI Features
             </span>
           </h2>
-          <p className="mobile-body text-gray-600 dark:text-gray-300 max-w-3xl mx-auto font-medium">
+          <p className="text-lg sm:text-xl lg:text-2xl text-gray-600 dark:text-gray-300 max-w-4xl mx-auto leading-relaxed font-medium">
             Transform any content into personalized learning materials with our cutting-edge AI technology
           </p>
         </motion.div>
         
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
           {features.map((feature, index) => (
             <motion.div
               key={feature.title}
@@ -82,7 +82,7 @@ export function FeaturesSection() {
                 transition: { type: "spring", stiffness: 400, damping: 25 }
               }}
               whileTap={{ scale: 0.98 }}
-              className="group relative mobile-optimized"
+              className="group relative"
             >
               {/* Hover glow effect */}
               <div className="absolute -inset-0.5 bg-gradient-to-r from-brand-purple to-brand-blue rounded-3xl opacity-0 group-hover:opacity-20 blur transition duration-300" />
