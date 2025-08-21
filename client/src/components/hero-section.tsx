@@ -14,7 +14,7 @@ export function HeroSection() {
   };
 
   return (
-    <section className="relative pt-20 pb-12 sm:pt-24 sm:pb-16 lg:pt-32 lg:pb-24 xl:pt-40 xl:pb-32 overflow-hidden min-h-screen flex items-center">
+    <section className="relative pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-36 lg:pb-28 xl:pt-44 xl:pb-36 overflow-hidden min-h-screen flex items-center">
       {/* Enhanced Background Pattern */}
       <div className="absolute inset-0 bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-slate-900 dark:via-slate-800 dark:to-indigo-900" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(139,92,246,0.15)_0%,transparent_50%),radial-gradient(ellipse_at_80%_20%,rgba(59,130,246,0.15)_0%,transparent_50%),radial-gradient(ellipse_at_20%_80%,rgba(168,85,247,0.10)_0%,transparent_50%)]" />
@@ -36,7 +36,7 @@ export function HeroSection() {
             </span>
           </motion.div>
           
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold mb-8 tracking-tight">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold mb-10 tracking-tight leading-[1.1]">
             <motion.span 
               className="block text-gray-900 dark:text-white mb-2"
               initial={{ opacity: 0, y: 20 }}
@@ -64,7 +64,7 @@ export function HeroSection() {
           </h1>
           
           <motion.p 
-            className="text-lg sm:text-xl lg:text-2xl text-gray-600 dark:text-gray-300 mb-10 max-w-4xl mx-auto leading-relaxed font-medium"
+            className="text-lg sm:text-xl lg:text-2xl text-gray-600 dark:text-gray-300 mb-12 max-w-4xl mx-auto leading-relaxed font-medium"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.6 }}
@@ -73,7 +73,7 @@ export function HeroSection() {
           </motion.p>
           
           <motion.div 
-            className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16"
+            className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-20"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.7 }}

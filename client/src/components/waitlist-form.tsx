@@ -97,7 +97,7 @@ export function WaitlistForm() {
   }
 
   return (
-    <section id="waitlist" className="py-20 lg:py-32 bg-gradient-to-br from-gray-50 via-white to-purple-50/30 dark:from-slate-900 dark:via-slate-800 dark:to-indigo-900/30 relative overflow-hidden">
+    <section id="waitlist" className="py-24 lg:py-36 bg-gradient-to-br from-gray-50 via-white to-purple-50/30 dark:from-slate-900 dark:via-slate-800 dark:to-indigo-900/30 relative overflow-hidden">
       {/* Background decoration */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_50%,rgba(139,92,246,0.05)_0%,transparent_50%),radial-gradient(circle_at_80%_50%,rgba(59,130,246,0.05)_0%,transparent_50%)]" />
       
@@ -219,7 +219,7 @@ export function WaitlistForm() {
                   type="submit"
                   disabled={joinWaitlistMutation.isPending}
                   size="lg"
-                  className="w-full bg-gradient-to-r from-brand-purple to-brand-accent hover:from-brand-accent hover:to-purple-700 text-white py-4 px-8 rounded-2xl font-semibold text-lg shadow-lg hover:shadow-2xl transform hover:-translate-y-1 hover:scale-105 transition-all duration-300 group"
+                  className="w-full bg-gradient-to-r from-brand-purple to-brand-accent hover:from-brand-accent hover:to-purple-700 text-white py-4 px-8 rounded-2xl font-semibold text-lg shadow-lg hover:shadow-2xl transform hover:-translate-y-1 hover:scale-[1.02] transition-all duration-300 group mt-2"
                 >
                   {joinWaitlistMutation.isPending ? (
                     <>

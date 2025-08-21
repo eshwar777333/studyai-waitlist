@@ -1,12 +1,13 @@
 import { Brain } from "lucide-react";
-import { FaTwitter, FaLinkedin, FaInstagram, FaDiscord, FaHeart } from "react-icons/fa";
+import { FaInstagram, FaDiscord, FaHeart } from "react-icons/fa";
+import { RiTwitterXFill } from "react-icons/ri";
 
 const footerLinks = {
   product: [
     { name: "Features", href: "#features" },
     { name: "Join Waitlist", href: "#waitlist" },
-    { name: "Roadmap", href: "#" },
-    { name: "Pricing", href: "#" }
+    { name: "Roadmap", href: "https://smartstudy-ai.com/roadmap" },
+    { name: "Pricing", href: "https://smartstudy-ai.com/pricing" }
   ],
   support: [
     { name: "Help Center", href: "#" },
@@ -23,17 +24,18 @@ const footerLinks = {
 };
 
 const socialLinks = [
-  { icon: FaTwitter, href: "#", label: "Twitter" },
-  { icon: FaLinkedin, href: "#", label: "LinkedIn" },
-  { icon: FaInstagram, href: "#", label: "Instagram" },
-  { icon: FaDiscord, href: "#", label: "Discord" }
+  { icon: RiTwitterXFill, href: "https://x.com/smartstudyai", label: "X (Twitter)" },
+  { icon: FaInstagram, href: "https://instagram.com/smartstudyai", label: "Instagram" },
+  { icon: FaDiscord, href: "https://discord.gg/smartstudyai", label: "Discord" }
 ];
 
 export function Footer() {
   const scrollToSection = (href: string) => {
-    if (href.startsWith('#')) {
+    if (href.startsWith('#') && href.length > 1) {
       const element = document.querySelector(href);
       element?.scrollIntoView({ behavior: 'smooth' });
+    } else if (href.startsWith('https://')) {
+      window.open(href, '_blank', 'noopener,noreferrer');
     }
   };
 
