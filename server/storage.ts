@@ -1,5 +1,6 @@
-import { type WaitlistSignup, type InsertWaitlistSignup } from "@shared/schema";
-import { randomUUID } from "crypto";
+import { waitlistSignups, type InsertWaitlistSignup, type WaitlistSignup } from "@shared/schema";
+import { db } from "./db";
+import { count, eq } from "drizzle-orm";
 
 export interface IStorage {
   createWaitlistSignup(signup: InsertWaitlistSignup): Promise<WaitlistSignup>;
@@ -7,33 +8,29 @@ export interface IStorage {
   getWaitlistCount(): Promise<number>;
 }
 
-export class MemStorage implements IStorage {
-  private waitlistSignups: Map<string, WaitlistSignup>;
-
-  constructor() {
-    this.waitlistSignups = new Map();
-  }
-
+export class DatabaseStorage implements IStorage {
   async createWaitlistSignup(insertSignup: InsertWaitlistSignup): Promise<WaitlistSignup> {
-    const id = randomUUID();
-    const signup: WaitlistSignup = {
-      ...insertSignup,
-      id,
-      createdAt: new Date(),
-    };
-    this.waitlistSignups.set(id, signup);
+    const [signup] = await db
+      .insert(waitlistSignups)
+      .values(insertSignup)
+      .returning();
     return signup;
   }
 
   async getWaitlistSignupByEmail(email: string): Promise<WaitlistSignup | undefined> {
-    return Array.from(this.waitlistSignups.values()).find(
-      (signup) => signup.email === email,
-    );
+    const [signup] = await db
+      .select()
+      .from(waitlistSignups)
+      .where(eq(waitlistSignups.email, email));
+    return signup || undefined;
   }
 
   async getWaitlistCount(): Promise<number> {
-    return this.waitlistSignups.size;
+    const [result] = await db
+      .select({ count: count() })
+      .from(waitlistSignups);
+    return result.count;
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();

@@ -2,7 +2,7 @@
 
 ## Overview
 
-SmartStudy AI is a modern web application that serves as a waitlist landing page for an AI-powered learning platform. The application showcases features like AI-generated flashcards, smart quizzes, summaries, and mind maps that help users learn more efficiently. Built as a full-stack TypeScript application, it combines a React frontend with an Express.js backend and PostgreSQL database integration.
+SmartStudy AI is a modern web application that serves as a waitlist landing page for an AI-powered learning platform. The application showcases features like AI-generated flashcards, smart quizzes, summaries, and mind maps that help users learn more efficiently. Built as a full-stack TypeScript application, it combines a React frontend with an Express.js backend and PostgreSQL database integration with Neon Database for persistent waitlist data storage.
 
 ## User Preferences
 
@@ -30,8 +30,8 @@ Preferred communication style: Simple, everyday language.
 ### Data Storage
 - **Database**: PostgreSQL with Drizzle ORM for type-safe database queries
 - **Schema Management**: Drizzle migrations with schema definitions in TypeScript
-- **Development Storage**: In-memory storage fallback for development
-- **Connection**: Neon Database serverless PostgreSQL for production
+- **Production Database**: Neon Database serverless PostgreSQL for waitlist data storage
+- **Waitlist Storage**: Full database integration replacing in-memory storage
 
 ### Component Structure
 The frontend follows a modular component architecture:
