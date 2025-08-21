@@ -19,7 +19,7 @@ export function HeroSection() {
       <div className="absolute inset-0 bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-slate-900 dark:via-slate-800 dark:to-indigo-900" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(139,92,246,0.15)_0%,transparent_50%),radial-gradient(ellipse_at_80%_20%,rgba(59,130,246,0.15)_0%,transparent_50%),radial-gradient(ellipse_at_20%_80%,rgba(168,85,247,0.10)_0%,transparent_50%)]" />
       
-      <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div className="relative w-full container-mobile text-center">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -36,7 +36,7 @@ export function HeroSection() {
             </span>
           </motion.div>
           
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold mb-10 tracking-tight leading-[1.1]">
+          <h1 className="mobile-heading font-bold mb-8 sm:mb-10 md:mb-12">
             <motion.span 
               className="block text-gray-900 dark:text-white mb-2"
               initial={{ opacity: 0, y: 20 }}
@@ -64,7 +64,7 @@ export function HeroSection() {
           </h1>
           
           <motion.p 
-            className="text-lg sm:text-xl lg:text-2xl text-gray-600 dark:text-gray-300 mb-12 max-w-4xl mx-auto leading-relaxed font-medium"
+            className="mobile-body text-gray-600 dark:text-gray-300 mb-10 sm:mb-12 md:mb-14 max-w-3xl mx-auto font-medium"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.6 }}
@@ -73,7 +73,7 @@ export function HeroSection() {
           </motion.p>
           
           <motion.div 
-            className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-20"
+            className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center mb-16 sm:mb-20"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.7 }}
@@ -81,7 +81,7 @@ export function HeroSection() {
             <Button
               onClick={scrollToWaitlist}
               size="lg"
-              className="bg-gradient-to-r from-brand-purple to-brand-accent hover:from-brand-accent hover:to-purple-700 text-white px-8 py-4 rounded-2xl font-semibold text-lg shadow-lg hover:shadow-2xl transform hover:-translate-y-2 hover:scale-105 transition-all duration-300 group min-w-[200px]"
+              className="touch-friendly-button bg-gradient-to-r from-brand-purple to-brand-accent hover:from-brand-accent hover:to-purple-700 text-white font-semibold text-base sm:text-lg shadow-lg hover:shadow-2xl transform hover:-translate-y-1 hover:scale-[1.02] transition-all duration-300 group w-full sm:w-auto sm:min-w-[220px] focus-ring"
             >
               <Rocket className="mr-2 h-5 w-5 group-hover:animate-bounce" />
               Join the Waitlist
@@ -90,7 +90,7 @@ export function HeroSection() {
               variant="outline"
               onClick={scrollToFeatures}
               size="lg"
-              className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm text-gray-900 dark:text-white border-2 border-gray-300 dark:border-gray-600 px-8 py-4 rounded-2xl font-semibold text-lg hover:bg-gray-50 dark:hover:bg-gray-700 hover:border-brand-purple/50 dark:hover:border-brand-blue/50 transition-all duration-300 min-w-[200px]"
+              className="touch-friendly-button bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm text-gray-900 dark:text-white border-2 border-gray-300 dark:border-gray-600 font-semibold text-base sm:text-lg hover:bg-gray-50 dark:hover:bg-gray-700 hover:border-brand-purple/50 dark:hover:border-brand-blue/50 transition-all duration-300 w-full sm:w-auto sm:min-w-[220px] focus-ring"
             >
               Learn More
             </Button>

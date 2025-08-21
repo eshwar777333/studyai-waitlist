@@ -12,7 +12,7 @@ export function Navbar() {
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-b border-gray-200/50 dark:border-gray-700/50 shadow-sm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="container-wide">
         <div className="flex justify-between items-center h-20">
           <div className="flex items-center space-x-3">
             <div className="w-10 h-10 bg-gradient-to-r from-brand-purple via-brand-accent to-brand-blue rounded-xl flex items-center justify-center shadow-lg">
@@ -36,16 +36,10 @@ export function Navbar() {
             </Button>
             <Button 
               onClick={scrollToWaitlist}
-              className="bg-gradient-to-r from-brand-purple to-brand-accent hover:from-brand-accent hover:to-purple-700 text-white px-6 py-2.5 rounded-xl font-semibold shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200 hidden sm:flex"
+              className="touch-friendly bg-gradient-to-r from-brand-purple to-brand-accent hover:from-brand-accent hover:to-purple-700 text-white px-4 py-2 sm:px-6 sm:py-2.5 rounded-lg sm:rounded-xl font-semibold text-sm sm:text-base shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200 focus-ring"
             >
-              Join Waitlist
-            </Button>
-            <Button 
-              onClick={scrollToWaitlist}
-              size="sm"
-              className="bg-gradient-to-r from-brand-purple to-brand-accent hover:from-brand-accent hover:to-purple-700 text-white rounded-lg font-semibold sm:hidden"
-            >
-              Join
+              <span className="hidden sm:inline">Join Waitlist</span>
+              <span className="sm:hidden">Join</span>
             </Button>
           </div>
         </div>

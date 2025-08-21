@@ -7,6 +7,7 @@ SmartStudy AI is a modern web application that serves as a waitlist landing page
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
+UI/UX preferences: Best UI/UX with mobile-first responsive design, touch-friendly interface elements, and premium modern theme suitable for students.
 
 ## System Architecture
 

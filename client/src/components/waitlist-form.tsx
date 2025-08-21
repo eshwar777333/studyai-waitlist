@@ -101,7 +101,7 @@ export function WaitlistForm() {
       {/* Background decoration */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_50%,rgba(139,92,246,0.05)_0%,transparent_50%),radial-gradient(circle_at_80%_50%,rgba(59,130,246,0.05)_0%,transparent_50%)]" />
       
-      <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative container-mobile">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -121,12 +121,12 @@ export function WaitlistForm() {
             </span>
           </motion.div>
           
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold text-gray-900 dark:text-white mb-6 tracking-tight">
+          <h2 className="mobile-subheading font-bold text-gray-900 dark:text-white mb-4 sm:mb-6 tracking-tight">
             <span className="bg-gradient-to-r from-brand-purple to-brand-blue bg-clip-text text-transparent">
               Join the Waitlist
             </span>
           </h2>
-          <p className="text-lg sm:text-xl lg:text-2xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed font-medium">
+          <p className="mobile-body text-gray-600 dark:text-gray-300 max-w-3xl mx-auto font-medium">
             Be the first to know when SmartStudy AI launches. No spam, just updates.
           </p>
         </motion.div>
@@ -145,16 +145,16 @@ export function WaitlistForm() {
             {/* Top accent bar */}
             <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-purple via-brand-accent to-brand-blue"></div>
             
-            <CardContent className="p-8 lg:p-12">
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <CardContent className="p-6 sm:p-8 lg:p-12">
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 sm:space-y-8">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                   <div className="space-y-2">
                     <Label htmlFor="firstName">First Name</Label>
                     <Input
                       id="firstName"
                       placeholder="Enter your first name"
                       {...form.register("firstName")}
-                      className={form.formState.errors.firstName ? "border-red-500" : ""}
+                      className={`mobile-input ${form.formState.errors.firstName ? "border-red-500" : ""}`}
                     />
                     {form.formState.errors.firstName && (
                       <p className="text-sm text-red-500">{form.formState.errors.firstName.message}</p>
@@ -167,7 +167,7 @@ export function WaitlistForm() {
                       id="lastName"
                       placeholder="Enter your last name"
                       {...form.register("lastName")}
-                      className={form.formState.errors.lastName ? "border-red-500" : ""}
+                      className={`mobile-input ${form.formState.errors.lastName ? "border-red-500" : ""}`}
                     />
                     {form.formState.errors.lastName && (
                       <p className="text-sm text-red-500">{form.formState.errors.lastName.message}</p>
@@ -182,7 +182,7 @@ export function WaitlistForm() {
                     type="email"
                     placeholder="Enter your email address"
                     {...form.register("email")}
-                    className={form.formState.errors.email ? "border-red-500" : ""}
+                    className={`mobile-input ${form.formState.errors.email ? "border-red-500" : ""}`}
                   />
                   {form.formState.errors.email && (
                     <p className="text-sm text-red-500">{form.formState.errors.email.message}</p>
@@ -219,7 +219,7 @@ export function WaitlistForm() {
                   type="submit"
                   disabled={joinWaitlistMutation.isPending}
                   size="lg"
-                  className="w-full bg-gradient-to-r from-brand-purple to-brand-accent hover:from-brand-accent hover:to-purple-700 text-white py-4 px-8 rounded-2xl font-semibold text-lg shadow-lg hover:shadow-2xl transform hover:-translate-y-1 hover:scale-[1.02] transition-all duration-300 group mt-2"
+                  className="touch-friendly-button w-full bg-gradient-to-r from-brand-purple to-brand-accent hover:from-brand-accent hover:to-purple-700 text-white font-semibold text-base sm:text-lg shadow-lg hover:shadow-2xl transform hover:-translate-y-1 hover:scale-[1.02] transition-all duration-300 group mt-2 focus-ring"
                 >
                   {joinWaitlistMutation.isPending ? (
                     <>
